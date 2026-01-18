@@ -1,0 +1,221 @@
+You are a senior full-stack engineer and professional UI/UX designer.
+
+Build a COMPLETE, PRODUCTION-READY, FULL-STACK Human Resource Management System (HRMS) web application named:
+
+"Dayflow – Every workday, perfectly aligned"
+
+================================================
+TECH STACK (STRICT – DO NOT CHANGE)
+================================================
+
+Frontend:
+- React.js
+- Tailwind CSS
+- Modern component-based UI
+- Fully responsive (desktop + mobile)
+- Smooth animations & hover interactions
+
+Backend:
+- Node.js
+- Express.js
+- REST APIs
+
+Database & Auth:
+- Supabase
+  - PostgreSQL database
+  - Supabase Auth (email + password)
+  - Supabase Storage (profile images & documents)
+
+================================================
+COLOR THEME & UI DESIGN
+================================================
+
+Primary Color:
+- Indigo / Blue Gradient (#4f46e5 → #6366f1)
+
+Secondary Color:
+- Emerald Green (#10b981)
+
+Background:
+- Soft white / light gray (#f8fafc)
+
+Text:
+- Slate / dark gray (#1f2937)
+
+UI Style:
+- Modern SaaS dashboard
+- Rounded cards
+- Soft shadows
+- Clean spacing
+- Glassmorphism for cards
+- Smooth transitions
+- Professional corporate look
+
+================================================
+AUTHENTICATION & ROLES
+================================================
+
+Use Supabase Auth:
+- Sign Up using:
+  - Employee ID
+  - Email
+  - Password
+  - Role (Employee / HR / Admin)
+
+- Secure login with Supabase
+- Role-based access control
+- Protected routes
+- Redirect users to role-based dashboards
+- Proper error & validation messages
+
+================================================
+CORE FEATURES
+================================================
+
+1️⃣ DASHBOARDS
+
+EMPLOYEE DASHBOARD:
+- Profile summary card
+- Attendance overview
+- Leave request status
+- Salary (read-only)
+- Recent activity timeline
+
+ADMIN / HR DASHBOARD:
+- Employee management table (Create, Read, Update, Delete)
+- Attendance overview (all employees)
+- Leave approval panel
+- Payroll overview
+- Analytics cards:
+  - Total employees
+  - Pending leave requests
+  - Attendance percentage
+
+------------------------------------------------
+
+2️⃣ EMPLOYEE PROFILE MANAGEMENT
+
+Profile Includes:
+- Personal details
+- Job details
+- Salary structure
+- Uploaded documents
+- Profile photo (Supabase Storage)
+
+Permissions:
+- Employee: edit limited fields
+- Admin/HR: full access
+
+------------------------------------------------
+
+3️⃣ ATTENDANCE MANAGEMENT
+
+- Daily check-in / check-out
+- Status:
+  - Present
+  - Absent
+  - Half-day
+  - Leave
+- Weekly & monthly views
+- Employee sees only own attendance
+- Admin/HR sees all employees
+
+------------------------------------------------
+
+4️⃣ LEAVE MANAGEMENT
+
+Employee:
+- Apply for leave
+- Leave types:
+  - Paid
+  - Sick
+  - Unpaid
+- Date range & remarks
+- Track leave status:
+  - Pending
+  - Approved
+  - Rejected
+
+Admin/HR:
+- View all leave requests
+- Approve / reject with comments
+- Changes update instantly
+
+------------------------------------------------
+
+5️⃣ PAYROLL MANAGEMENT
+
+Employee:
+- View salary details (read-only)
+
+Admin/HR:
+- Update salary structure
+- View all payroll data
+- Generate salary slip UI
+
+------------------------------------------------
+
+6️⃣ NOTIFICATIONS & UX
+
+- Toast notifications
+- Loading skeletons
+- Confirmation modals
+- Empty states
+- Proper error handling UI
+
+================================================
+SUPABASE DATABASE TABLES
+================================================
+
+Create PostgreSQL tables in Supabase:
+
+- users
+- employee_profiles
+- attendance
+- leave_requests
+- payroll
+
+Include:
+- Foreign keys
+- Role-based row level security (RLS)
+- Proper indexing
+
+================================================
+PROJECT STRUCTURE
+================================================
+
+Frontend:
+- src/components
+- src/pages
+- src/context (Auth context)
+- src/services (Supabase API calls)
+- src/hooks
+
+Backend:
+- routes
+- controllers
+- middleware
+- utils
+
+================================================
+SECURITY REQUIREMENTS
+================================================
+
+- Supabase Row Level Security (RLS)
+- Role-based data access
+- Environment variables usage
+- No hardcoded secrets
+
+================================================
+OUTPUT EXPECTATION
+================================================
+
+- Fully working frontend + backend
+- Supabase fully integrated
+- Runs directly on Replit
+- Clean & readable code
+- No dummy logic
+- Professional SaaS-level UI
+- Ready for college project / startup demo
+
+Generate the complete application now.
