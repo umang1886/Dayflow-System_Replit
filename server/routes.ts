@@ -103,7 +103,7 @@ export async function registerRoutes(
 
   app.post(api.auth.register.path, async (req, res) => {
     try {
-      const { username, password, fullName, email } = api.auth.register.input.parse(req.body);
+      const { username, password, fullName, email, role } = api.auth.register.input.parse(req.body);
       
       const existingUser = await storage.getUserByUsername(username);
       if (existingUser) {
@@ -113,7 +113,7 @@ export async function registerRoutes(
       const user = await storage.createUser({
         username,
         password,
-        role: "employee"
+        role
       });
 
       await storage.createEmployeeProfile({
@@ -280,7 +280,7 @@ export async function registerRoutes(
        targetUserId = req.query.userId ? parseInt(req.query.userId as string) : undefined as any;
     }
 
-    const leaves = await storage.getLeaveRequests(targetUserId, req.query.status as string);
+    const leaves = await storage.getLeaveRequests(targetUserId, req.query.status ? String(req.query.status) : undefined);
     res.json(leaves);
   });
 
@@ -288,7 +288,7 @@ export async function registerRoutes(
     const id = parseInt(req.params.id);
     const { status, adminComment } = req.body;
     
-    const leave = await storage.updateLeaveRequestStatus(id, status, adminComment);
+    const leave = await storage.updateLeaveRequestStatus(id, String(status), adminComment ? String(adminComment) : undefined);
     res.json(leave);
   });
 
@@ -300,7 +300,7 @@ export async function registerRoutes(
     if (["admin", "hr"].includes(user.role)) {
       targetUserId = req.query.userId ? parseInt(req.query.userId as string) : undefined as any;
     }
-    const records = await storage.getPayrollHistory(targetUserId, req.query.month as string);
+    const records = await storage.getPayrollHistory(targetUserId, req.query.month ? String(req.query.month) : undefined);
     res.json(records);
   });
 

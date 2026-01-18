@@ -61,6 +61,7 @@ export const api = {
         password: z.string(),
         fullName: z.string(),
         email: z.string().email(),
+        role: z.enum(["employee", "hr"]),
       }),
       responses: {
         201: z.custom<typeof users.$inferSelect>(),

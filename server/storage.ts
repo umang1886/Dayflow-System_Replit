@@ -180,7 +180,7 @@ export class DatabaseStorage implements IStorage {
     return rows.map(row => ({
       ...row.leave,
       employee: { fullName: row.profile.fullName }
-    }));
+    })) as any;
   }
 
   async getLeaveRequestById(id: number): Promise<LeaveRequest | undefined> {
