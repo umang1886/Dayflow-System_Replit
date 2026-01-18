@@ -12,19 +12,19 @@ interface StatsCardProps {
 
 export function StatsCard({ title, value, icon, trend, trendUp, className }: StatsCardProps) {
   return (
-    <div className={cn("bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow", className)}>
+    <div className={cn("group bg-white p-7 rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.02)] border border-slate-100/50 hover:shadow-[0_20px_40px_rgb(0,0,0,0.06)] transition-all duration-500 hover:-translate-y-2", className)}>
       <div className="flex justify-between items-start">
-        <div>
-          <p className="text-sm font-medium text-muted-foreground mb-1">{title}</p>
-          <h3 className="text-3xl font-bold font-display text-slate-900 tracking-tight">{value}</h3>
+        <div className="space-y-2">
+          <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{title}</p>
+          <h3 className="text-4xl font-black font-display text-slate-900 tracking-tight">{value}</h3>
           {trend && (
-            <div className={cn("flex items-center gap-1 mt-2 text-xs font-medium", trendUp ? "text-emerald-600" : "text-red-600")}>
+            <div className={cn("flex items-center gap-1.5 px-2.5 py-1 rounded-full w-fit text-[10px] font-bold", trendUp ? "bg-emerald-50 text-emerald-600" : "bg-red-50 text-red-600")}>
               <span>{trendUp ? "↑" : "↓"}</span>
               <span>{trend}</span>
             </div>
           )}
         </div>
-        <div className="p-3 bg-primary/5 rounded-xl text-primary">
+        <div className="p-4 bg-primary/5 rounded-2xl text-primary transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6">
           {icon}
         </div>
       </div>
