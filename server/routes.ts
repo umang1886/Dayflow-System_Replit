@@ -101,6 +101,41 @@ export async function registerRoutes(
     res.json(req.user);
   });
 
+  app.post(api.auth.register.path, async (req, res) => {
+    try {
+      const { username, password, fullName, email } = api.auth.register.input.parse(req.body);
+      
+      const existingUser = await storage.getUserByUsername(username);
+      if (existingUser) {
+        return res.status(400).json({ message: "Username already exists" });
+      }
+
+      const user = await storage.createUser({
+        username,
+        password,
+        role: "employee"
+      });
+
+      await storage.createEmployeeProfile({
+        userId: user.id,
+        fullName,
+        email,
+        salary: "0",
+        startDate: new Date().toISOString()
+      });
+
+      req.login(user, (err) => {
+        if (err) throw err;
+        res.status(201).json(user);
+      });
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      throw err;
+    }
+  });
+
 
   // --- Object Storage Routes ---
   registerObjectStorageRoutes(app);

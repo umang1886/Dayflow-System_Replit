@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Hexagon, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "wouter";
 
 export default function Login() {
   const [username, setUsername] = useState("");
@@ -77,6 +78,13 @@ export default function Login() {
                 )}
               </Button>
             </form>
+
+            <div className="mt-6 text-center text-sm">
+              <span className="text-slate-500">Don't have an account? </span>
+              <Link href="/register" className="text-primary font-semibold hover:underline">
+                Sign Up
+              </Link>
+            </div>
             
             <div className="mt-6 text-center text-xs text-muted-foreground">
               <p>Demo Credentials:</p>

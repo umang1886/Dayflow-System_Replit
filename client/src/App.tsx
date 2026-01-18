@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Loader2 } from "lucide-react";
 
 import Login from "@/pages/auth/Login";
+import Register from "@/pages/auth/Register";
 import Dashboard from "@/pages/dashboard/Dashboard";
 import EmployeeList from "@/pages/employees/EmployeeList";
 import AttendancePage from "@/pages/attendance/AttendancePage";
@@ -36,6 +37,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
       <Route path="/" component={() => <ProtectedRoute component={Dashboard} />} />
       <Route path="/employees" component={() => <ProtectedRoute component={EmployeeList} />} />
       <Route path="/attendance" component={() => <ProtectedRoute component={AttendancePage} />} />

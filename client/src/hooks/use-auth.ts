@@ -5,6 +5,7 @@ import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 
 type LoginInput = z.infer<typeof api.auth.login.input>;
+type RegisterInput = z.infer<typeof api.auth.register.input>;
 
 export function useAuth() {
   const queryClient = useQueryClient();
@@ -65,11 +66,41 @@ export function useAuth() {
     },
   });
 
+  const registerMutation = useMutation({
+    mutationFn: async (data: RegisterInput) => {
+      const res = await fetch(api.auth.register.path, {
+        method: api.auth.register.method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json().catch(() => ({}));
+        throw new Error(errorData.message || "Registration failed");
+      }
+      return api.auth.register.responses[201].parse(await res.json());
+    },
+    onSuccess: (data) => {
+      queryClient.setQueryData([api.auth.me.path], data);
+      toast({ title: "Account created!", description: `Welcome, ${data.username}` });
+      setLocation("/");
+    },
+    onError: (error: Error) => {
+      toast({ 
+        title: "Registration Failed", 
+        description: error.message, 
+        variant: "destructive" 
+      });
+    },
+  });
+
   return {
     user,
     isLoading,
     login: loginMutation.mutate,
     isLoggingIn: loginMutation.isPending,
     logout: logoutMutation.mutate,
+    register: registerMutation.mutate,
+    isRegistering: registerMutation.isPending,
   };
 }

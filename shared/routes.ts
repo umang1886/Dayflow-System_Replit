@@ -52,6 +52,20 @@ export const api = {
         200: z.custom<typeof users.$inferSelect>(),
         401: errorSchemas.unauthorized,
       }
+    },
+    register: {
+      method: 'POST' as const,
+      path: '/api/auth/register',
+      input: z.object({
+        username: z.string(),
+        password: z.string(),
+        fullName: z.string(),
+        email: z.string().email(),
+      }),
+      responses: {
+        201: z.custom<typeof users.$inferSelect>(),
+        400: errorSchemas.validation,
+      }
     }
   },
   employees: {
