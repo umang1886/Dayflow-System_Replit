@@ -13,6 +13,7 @@ import EmployeeList from "@/pages/employees/EmployeeList";
 import AttendancePage from "@/pages/attendance/AttendancePage";
 import LeavePage from "@/pages/leaves/LeavePage";
 import PayrollPage from "@/pages/payroll/PayrollPage";
+import ProfilePage from "@/pages/profile/ProfilePage";
 import NotFound from "@/pages/not-found";
 
 function ProtectedRoute({ component: Component }: { component: React.ComponentType }) {
@@ -43,6 +44,7 @@ function Router() {
       <Route path="/attendance" component={() => <ProtectedRoute component={AttendancePage} />} />
       <Route path="/leaves" component={() => <ProtectedRoute component={LeavePage} />} />
       <Route path="/payroll" component={() => <ProtectedRoute component={PayrollPage} />} />
+      <Route path="/profile" component={() => <ProtectedRoute component={ProfilePage} />} />
       <Route component={NotFound} />
     </Switch>
   );

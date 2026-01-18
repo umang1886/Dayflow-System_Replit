@@ -74,7 +74,38 @@ export default function PayrollPage() {
                     <TableCell className="font-bold">${record.netSalary}</TableCell>
                     <TableCell><StatusBadge status={record.status} /></TableCell>
                     <TableCell className="text-right">
-                      <Button variant="ghost" size="sm">
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={() => {
+                          const content = `
+                            DAYFLOW HRMS - SALARY SLIP
+                            ---------------------------
+                            Employee ID: ${record.userId}
+                            Month: ${record.month}
+                            
+                            Earnings:
+                            Basic Salary: $${record.basicSalary}
+                            Bonuses: $${record.bonuses}
+                            
+                            Deductions:
+                            Tax/Other: -$${record.deductions}
+                            
+                            ---------------------------
+                            NET SALARY: $${record.netSalary}
+                            Status: ${record.status.toUpperCase()}
+                            Generated At: ${new Date().toLocaleDateString()}
+                          `;
+                          
+                          const blob = new Blob([content], { type: 'text/plain' });
+                          const url = window.URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = `salary_slip_${record.userId}_${record.month}.txt`;
+                          a.click();
+                          window.URL.revokeObjectURL(url);
+                        }}
+                      >
                         <Download className="w-4 h-4 mr-2" />
                         Slip
                       </Button>
@@ -94,6 +125,35 @@ function GeneratePayrollDialog({ onSuccess }: { onSuccess: () => void }) {
   const { data: employees } = useEmployees();
   const { mutate, isPending } = useGeneratePayroll();
   
+  const handleDownload = (record: any) => {
+    const content = `
+      DAYFLOW HRMS - SALARY SLIP
+      ---------------------------
+      Employee ID: ${record.userId}
+      Month: ${record.month}
+      
+      Earnings:
+      Basic Salary: $${record.basicSalary}
+      Bonuses: $${record.bonuses}
+      
+      Deductions:
+      Tax/Other: -$${record.deductions}
+      
+      ---------------------------
+      NET SALARY: $${record.netSalary}
+      Status: ${record.status.toUpperCase()}
+      Generated At: ${new Date().toLocaleDateString()}
+    `;
+    
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `salary_slip_${record.userId}_${record.month}.txt`;
+    a.click();
+    window.URL.revokeObjectURL(url);
+  };
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
@@ -113,6 +173,35 @@ function GeneratePayrollDialog({ onSuccess }: { onSuccess: () => void }) {
     }, {
       onSuccess
     });
+  };
+
+  const handleDownload = (record: any) => {
+    const content = `
+      DAYFLOW HRMS - SALARY SLIP
+      ---------------------------
+      Employee ID: ${record.userId}
+      Month: ${record.month}
+      
+      Earnings:
+      Basic Salary: $${record.basicSalary}
+      Bonuses: $${record.bonuses}
+      
+      Deductions:
+      Tax/Other: -$${record.deductions}
+      
+      ---------------------------
+      NET SALARY: $${record.netSalary}
+      Status: ${record.status.toUpperCase()}
+      Generated At: ${new Date().toLocaleDateString()}
+    `;
+    
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `salary_slip_${record.userId}_${record.month}.txt`;
+    a.click();
+    window.URL.revokeObjectURL(url);
   };
 
   return (

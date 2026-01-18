@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   Briefcase,
   DollarSign,
+  UserCircle,
   LogOut,
   Hexagon
 } from "lucide-react";
@@ -23,6 +24,7 @@ export function Sidebar() {
     { icon: CalendarCheck, label: "Attendance", href: "/attendance" },
     { icon: Briefcase, label: "Leaves", href: "/leaves" },
     { icon: DollarSign, label: "Payroll", href: "/payroll" },
+    { icon: UserCircle, label: "Profile", href: "/profile" },
   ];
 
   return (
